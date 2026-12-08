@@ -1,0 +1,6 @@
+{
+  "name": "trip-dieng-2026",
+  "private": true,
+  "description": "Aplikasi web perjalanan keluarga ke Dieng, 23–26 Desember 2026",
+  "scripts": { "test": "node test/engine.test.js" }
+}

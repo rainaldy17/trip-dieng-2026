@@ -1,0 +1,14 @@
+{
+  "name": "Trip Keluarga Dieng 2026",
+  "short_name": "Trip Dieng",
+  "description": "Asisten jalan, jadwal, villa, wisata, kas, checklist, dan darurat untuk trip keluarga ke Dieng.",
+  "lang": "id",
+  "start_url": "./#beranda",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f3",
+  "theme_color": "#0d7774",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
