@@ -7,23 +7,23 @@ const T = window.TRIP;
 const mulai = new Date(T.berangkat);
 const iso = (s) => new Date(s + "+07:00").toISOString();
 
-// 1. Rencana normal tanpa catatan: tiba Dieng sekitar 08.40
+// 1. Rencana normal tanpa catatan: tiba Dieng sekitar 08.10
 let h = E.hitungPerjalanan(T.pergi, {}, mulai, "2026-12", 23);
 const dieng = h.find(x => x.titik.id === "p7");
-assert.strictEqual(E.jam(dieng.tiba), "08.40", "tiba Dieng normal " + E.jam(dieng.tiba));
+assert.strictEqual(E.jam(dieng.tiba), "08.10", "tiba Dieng normal " + E.jam(dieng.tiba));
 
-// 2. Tiba cepat di Banjaratma 01.20 -> saran tunggu sampai 04.15
+// 2. Tiba cepat di KM 287A 01.20 -> saran tunggu sampai 04.30
 let log = { p0: iso("2026-12-23T22:00:00"), p1: iso("2026-12-23T23:30:00"), p2: iso("2026-12-24T01:20:00") };
 h = E.hitungPerjalanan(T.pergi, log, mulai, "2026-12", 23);
 let s = E.saran(h, new Date(iso("2026-12-24T01:25:00")), { rencanaB: T.rencanaB });
-assert.strictEqual(s.status, "tunggu"); assert.ok(s.judul.includes("04.15"), s.judul);
+assert.strictEqual(s.status, "tunggu"); assert.ok(s.judul.includes("04.30"), s.judul);
 
-// 3. Jam 04.20 di Banjaratma -> lanjut
-s = E.saran(h, new Date(iso("2026-12-24T04:20:00")), {});
+// 3. Jam 04.35 di KM 287A -> lanjut
+s = E.saran(h, new Date(iso("2026-12-24T04:35:00")), {});
 assert.strictEqual(s.status, "lanjut", s.judul);
 
 // 4. Telat di GT Batang 11.30 -> Rencana B
-log = Object.assign({}, log, { p3: iso("2026-12-24T10:50:00"), p4: iso("2026-12-24T11:30:00") });
+log = Object.assign({}, log, { p4: iso("2026-12-24T11:30:00") });
 h = E.hitungPerjalanan(T.pergi, log, mulai, "2026-12", 23);
 s = E.saran(h, new Date(iso("2026-12-24T11:31:00")), { rencanaB: T.rencanaB });
 assert.strictEqual(s.status, "planb");

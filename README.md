@@ -18,13 +18,13 @@ Bisa dibuka di HP siapa saja lewat browser, tanpa akun dan tanpa instal. Setelah
 
 Berangkat 22.00 bisa membuat rombongan terlalu cepat sampai dan naik Krakalan dalam gelap. Karena itu:
 
-1. **Banjaratma KM 260B adalah titik tahan.** Tiba jam berapa pun, jangan lanjut sebelum 04.15. Isi solar, tidur, salat Subuh.
-2. KM 344A: jangan lanjut sebelum 05.00. GT Batang: jangan keluar sebelum 05.15.
+1. **Rest Area KM 287A (Pejagan–Pemalang) adalah titik tahan.** Tiba jam berapa pun, jangan lanjut sebelum 04.30. Isi solar, tidur, salat Subuh. (Banjaratma KM 260B hanya untuk arah Jakarta, dipakai saat pulang.)
+2. GT Batang: jangan keluar sebelum 05.15.
 3. **Tiba di GT Batang lewat 11.00 → Rencana B** (lanjut tol ke Bawen, naik lewat Wonosobo).
 4. Jangan mulai naik Krakalan lewat 13.00.
 5. Pulang selalu lewat Dieng – Kejajar – Wonosobo – GT Bawen. Tidak turun lewat Krakalan atau Sikarim.
 
-Perkiraan normal: tiba Dieng ± 08.40 (rentang 08.00–10.00), tiba kembali di Nambo Jaya ± 21.10.
+Perkiraan normal: tiba Dieng ± 08.10 (rentang 07.45–09.30), tiba kembali di Nambo Jaya ± 21.10.
 
 ## Struktur
 

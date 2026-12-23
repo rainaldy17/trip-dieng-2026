@@ -178,7 +178,7 @@
     var html = '<div class="tabs-inline" role="group" aria-label="Pilih perjalanan"><button data-act="tabjalan" data-v="pergi" aria-pressed="' + (tab === "pergi") + '">Pergi</button><button data-act="tabjalan" data-v="pulang" aria-pressed="' + (tab === "pulang") + '">Pulang</button></div>';
     html += kartuSaran(tab);
     if (tab === "pergi") {
-      html += '<section class="card"><h2>Prinsipnya</h2><ul class="dots"><li><b>Tiba lebih cepat? Jangan maju.</b> Tidur di Banjaratma sampai 04.15. Krakalan harus dilewati saat terang.</li><li><b>Tiba terlambat?</b> Lewat dari jam 11.00 di GT Batang, langsung Rencana B.</li><li>Catat jam di setiap titik. Perkiraan berikutnya dan saran tunggu/lanjut akan menyesuaikan.</li></ul>' +
+      html += '<section class="card"><h2>Prinsipnya</h2><ul class="dots"><li><b>Tiba lebih cepat? Jangan maju.</b> Tidur di Rest Area KM 287A (Pemalang) sampai 04.30. Krakalan harus dilewati saat terang.</li><li><b>Tiba terlambat?</b> Lewat dari jam 11.00 di GT Batang, langsung Rencana B.</li><li>Catat jam di setiap titik. Perkiraan berikutnya dan saran tunggu/lanjut akan menyesuaikan.</li></ul>' +
         '<div class="row"><span class="small">Rencana B (lewat Wonosobo):</span><button class="btn sm ' + (S.rencanaB ? "bad" : "ghost") + '" data-act="planb-toggle">' + (S.rencanaB ? "Aktif · matikan" : "Aktifkan") + "</button></div></section>";
     }
     html += '<section class="card"><h2>Semua titik</h2>' + daftarTitik(tab) + "</section>";
@@ -326,7 +326,7 @@
     return '<section class="card"><h2>Anggota dewasa</h2><p class="small muted">Nama dipakai di setoran dan pembagian kas.</p><div class="form">' + S.tim.anggota.map(function (n, i) { return '<label for="ang-' + i + '">Dewasa ' + (i + 1) + '<input id="ang-' + i + '" data-act="anggota" data-i="' + i + '" value="' + esc(n) + '"></label>'; }).join("") + "</div></section>" +
       '<section class="card"><h2>Peran</h2><div class="form">' + peran.map(function (r) { return '<label for="pr-' + r[0] + '">' + r[1] + '<input id="pr-' + r[0] + '" data-act="peran" data-k="' + r[0] + '" value="' + esc(p[r[0]] || "") + '" placeholder="Nama"></label>'; }).join("") + "</div></section>" +
       '<section class="card"><h2>Mobil</h2><div class="form"><label for="mb-1">Mobil 1 (nama / plat)<input id="mb-1" data-act="mobil" data-k="m1" value="' + esc(S.tim.mobil.m1) + '"></label><label for="mb-2">Mobil 2 (nama / plat)<input id="mb-2" data-act="mobil" data-k="m2" value="' + esc(S.tim.mobil.m2) + '"></label></div>' +
-      '<p class="note small">Pembagian sopir: Sopir A menyetir malam sampai Banjaratma dan KM 344A. Sopir B tidur, lalu memegang Krakalan pagi hari dan turunan Dieng–Wonosobo saat pulang.</p></section>';
+      '<p class="note small">Pembagian sopir: Sopir A menyetir malam sampai Rest Area KM 287A. Sopir B tidur, lalu memegang Krakalan pagi hari dan turunan Dieng–Wonosobo saat pulang.</p></section>';
   };
 
   V.darurat = function () {
@@ -354,8 +354,8 @@
   }
   var SISI = { arjuna: "kanan", dpt: "kanan", kailasa: "kiri", bima: "kiri", sikidang: "kanan", warna: "kanan", sikunir: "kanan", prau: "kanan", curug: "kiri" };
   var LEVEL = {
-    semua: { nama: "Seluruh rute", fokus: ["p0", "p1", "p2", "p3", "p4", "p8", "b1", "q4"], kota: ["Jakarta", "Semarang"], minH: 190 },
-    naik: { nama: "Naik ke Dieng", fokus: ["p3", "p4", "p5", "p6", "p7", "p8", "b2"], kota: ["Pekalongan", "Bawang"] },
+    semua: { nama: "Seluruh rute", fokus: ["p0", "p1", "p2", "p4", "p8", "b1", "q4"], kota: ["Jakarta", "Semarang"], minH: 190 },
+    naik: { nama: "Naik ke Dieng", fokus: ["p4", "p5", "p6", "p7", "p8", "b2"], kota: ["Pekalongan", "Bawang"] },
     dieng: { nama: "Sekitar villa", fokus: ["p8"], wisata: true }
   };
   function svgPeta(level) {
@@ -396,7 +396,7 @@
       semua.forEach(function (t) {
         var p = xy(P.titik[t.id]); if (!dalamPeta(p)) return;
         var kls = (t.id[0] === "b" ? "tb" : t.id[0] === "q" ? "tq" : "tp") + (t.jenis === "hold" || t.jenis === "decision" || t.jenis === "climb" ? " penting" : "") + (dicatat[t.id] ? " dicatat" : "");
-        var namaPendek = { p0: "Nambo Jaya", p1: "Cipali", p2: "Banjaratma (tahan)", p4: "GT Batang", p8: "Villa", b1: "GT Bawen", q4: "KM 379B" };
+        var namaPendek = { p0: "Nambo Jaya", p1: "Cipali", p2: "KM 287A (tahan)", p4: "GT Batang", p8: "Villa", b1: "GT Bawen", q4: "KM 389B" };
         var teks = level === "semua" ? (["p0", "p1", "p2"].indexOf(t.id) > -1 ? namaPendek[t.id] : "") : pendek(t.nama).replace(/^Rest Area /i, "").replace(/^Keluar /, "");
         if (level === "semua" && t.id === "p8") teks = "Dieng";
         var atur = level === "semua" ? { p2: ["kiri", 18], p8: ["kanan", 20] }[t.id] : null;

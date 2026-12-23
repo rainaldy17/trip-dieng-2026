@@ -1,7 +1,7 @@
 /* Semua isi rencana perjalanan ada di sini. Ubah file ini untuk mengubah isi aplikasi;
    logika tampilan ada di app.js dan tidak perlu disentuh untuk perubahan isi. */
 window.TRIP = {
-  versi: "1.1 · 23 Desember 2026",
+  versi: "1.2 · 23 Desember 2026",
   judul: "Trip Keluarga ke Dieng",
   peserta: { dewasa: 8, anak: 2, catatanAnak: "2 anak di bawah 6 tahun, tidak dihitung biaya" },
   berangkat: "2026-12-23T22:00:00+07:00",
@@ -36,22 +36,19 @@ window.TRIP = {
     { id: "p1", nama: "Rest Area KM 102A atau 130A Cipali", jenis: "stop", menit: 105, rentang: [90, 150], singgah: 15, rencana: "23:45",
       maps: "Rest Area KM 130A Cipali",
       lakukan: ["Toilet, regangkan badan 10–15 menit", "Lewati KM 57 (biasanya macet)"] },
-    { id: "p2", nama: "Rest Area KM 260B Banjaratma", jenis: "hold", menit: 135, rentang: [110, 180], singgah: 30, rencana: "02:15",
-      tungguSampai: "04:15", maps: "Rest Area KM 260B Banjaratma Brebes",
-      lakukan: ["Isi solar penuh kedua mobil", "Toilet, beli bekal sarapan dan isi termos air panas", "Ini rest area besar terakhir: tidur di sini kalau tiba cepat", "Salat Subuh di sini (± 04.05)"] },
-    { id: "p3", nama: "Rest Area KM 344A (Pemalang–Batang)", jenis: "stop", menit: 70, rentang: [60, 100], singgah: 10, rencana: "05:25",
-      tungguSampai: "05:00", maps: "Rest Area KM 344A Tol Pemalang Batang",
-      lakukan: ["Rest area kecil: toilet saja, fasilitas terbatas", "Ganti ke Sopir B (sopir Krakalan)", "Anak minum obat anti mabuk sekarang"] },
-    { id: "p4", nama: "Keluar GT Batang", jenis: "decision", menit: 20, rentang: [15, 35], singgah: 0, rencana: "05:55",
+    { id: "p2", nama: "Rest Area KM 287A (Pejagan–Pemalang)", jenis: "hold", menit: 155, rentang: [130, 200], singgah: 30, rencana: "02:35",
+      tungguSampai: "04:30", maps: "Rest Area KM 287A Tol Pejagan Pemalang",
+      lakukan: ["Isi solar penuh kedua mobil (rest area arah Semarang yang ada SPBU)", "Toilet, beli bekal sarapan dan isi termos air panas", "Tidur di sini kalau tiba cepat: jangan lanjut sebelum 04.30", "Salat Subuh di sini (± 04.05)", "Sebelum berangkat: ganti ke Sopir B (sopir Krakalan), anak minum obat anti mabuk", "Jangan cari Banjaratma KM 260B: itu hanya untuk arah Jakarta"] },
+    { id: "p4", nama: "Keluar GT Batang", jenis: "decision", menit: 55, rentang: [45, 80], singgah: 0, rencana: "05:25",
       tungguSampai: "05:15", batasAkhir: "11:00", maps: "Gerbang Tol Batang Pasekaran",
-      lakukan: ["Titik keputusan rute", "Ikuti Pantura ke timur menuju Subah"] },
-    { id: "p5", nama: "SPBU Subah / Limpung / Bawang", jenis: "stop", menit: 40, rentang: [30, 60], singgah: 20, rencana: "06:35",
+      lakukan: ["Titik keputusan rute", "Jangan keluar tol sebelum 05.15 (masih gelap)", "Rest area di ruas Pemalang–Batang kecil; berhenti hanya kalau perlu toilet", "Ikuti Pantura ke timur menuju Subah"] },
+    { id: "p5", nama: "SPBU Subah / Limpung / Bawang", jenis: "stop", menit: 40, rentang: [30, 60], singgah: 20, rencana: "06:05",
       maps: "SPBU Limpung Batang",
       lakukan: ["Tambah solar sampai penuh", "Toilet terakhir sebelum naik", "Cek rem dan suhu mesin"] },
-    { id: "p6", nama: "Mulai naik: Bawang → Deles → Tanjakan Krakalan", jenis: "climb", menit: 30, rentang: [25, 50], singgah: 0, rencana: "07:25",
+    { id: "p6", nama: "Mulai naik: Bawang → Deles → Tanjakan Krakalan", jenis: "climb", menit: 30, rentang: [25, 50], singgah: 0, rencana: "06:55",
       batasAkhir: "13:00", maps: "Tanjakan Krakalan Bawang Batang",
       lakukan: ["Setelah gapura Desa Deles, ambil kanan di percabangan", "Gigi 1 / L sejak bawah tanjakan", "Jarak antar mobil 50–100 m, AC mati", "Jangan berhenti di tengah tanjakan"] },
-    { id: "p7", nama: "Tiba di Dieng Kulon", jenis: "arrive", menit: 75, rentang: [60, 105], rencana: "08:40",
+    { id: "p7", nama: "Tiba di Dieng Kulon", jenis: "arrive", menit: 75, rentang: [60, 105], rencana: "08:10",
       maps: "Kompleks Candi Arjuna Dieng",
       lakukan: ["Sarapan di warung Dieng kalau belum", "Mulai program Hari 1 (lihat Jadwal)", "Telepon pengelola villa: kabarkan sudah di Dieng"] },
     { id: "p8", nama: "Check-in Villa Omah Danau", jenis: "end", menit: 15, rentang: [10, 25], rencana: "14:00",
@@ -66,9 +63,9 @@ window.TRIP = {
       lakukan: ["Oleh-oleh: carica, keripik kentang", "Makan siang lebih awal (mie ongklok)", "Isi solar penuh kedua mobil", "Berangkat lagi sekitar 10.30, arah Temanggung – Secang – Ambarawa"] },
     { id: "q3", nama: "Masuk tol GT Bawen", jenis: "stop", menit: 120, rentang: [100, 170], singgah: 0, rencana: "12:30", maps: "Gerbang Tol Bawen",
       lakukan: ["Arah Semarang lalu Jakarta", "Rest Area KM 456 tidak dilewati (ada di arah Solo)"] },
-    { id: "q4", nama: "Rest Area KM 379B Batang", jenis: "stop", menit: 75, rentang: [60, 110], singgah: 20, rencana: "13:45", maps: "Rest Area KM 379B Batang",
-      lakukan: ["Toilet, ganti sopir"] },
-    { id: "q5", nama: "Rest Area KM 260B Banjaratma", jenis: "stop", menit: 110, rentang: [90, 160], singgah: 45, rencana: "16:00", maps: "Rest Area KM 260B Banjaratma Brebes",
+    { id: "q4", nama: "Rest Area KM 389B (Semarang–Batang)", jenis: "stop", menit: 80, rentang: [65, 115], singgah: 20, rencana: "13:50", maps: "Rest Area KM 389B Tol Semarang Batang",
+      lakukan: ["Toilet, ganti sopir, ada SPBU", "Kalau penuh: KM 360B Gondang (lebih besar, ± 25 menit lagi)"] },
+    { id: "q5", nama: "Rest Area KM 260B Banjaratma", jenis: "stop", menit: 105, rentang: [90, 160], singgah: 45, rencana: "15:55", maps: "Rest Area KM 260B Banjaratma Brebes",
       lakukan: ["Makan (sore / malam awal)", "Tambah solar"] },
     { id: "q6", nama: "Rest area di Cipali", jenis: "stop", menit: 120, rentang: [100, 170], singgah: 20, rencana: "18:40", maps: "Rest Area KM 102B Cipali",
       lakukan: ["Ganti sopir, tambah solar kalau perlu"] },
@@ -114,12 +111,11 @@ window.TRIP = {
     ]},
     { tanggal: "2026-12-24", judul: "Kamis 24 Des · Krakalan pagi + wisata utama", catatan: "Jam di bawah adalah rencana normal. Begitu jam tiba di Dieng dicatat di tab Jalan, jadwal hari ini dihitung ulang otomatis.", item: [
       ["00:00", "Rest area di Cipali: toilet 15 menit"],
-      ["02:15", "Rest Area KM 260B Banjaratma: solar penuh, tidur, Subuh. Berangkat lagi paling cepat 04.15, walaupun tiba lebih cepat"],
-      ["05:25", "Rest Area KM 344A: toilet, ganti ke Sopir B, obat anti mabuk anak"],
-      ["05:55", "Keluar GT Batang (titik keputusan)"],
-      ["06:35", "SPBU Subah / Limpung: solar penuh, toilet terakhir"],
-      ["07:25", "Naik Bawang – Deles – Krakalan"],
-      ["08:40", "Tiba di Dieng Kulon (rentang wajar 08.00–10.00), program Hari 1 dimulai"],
+      ["02:35", "Rest Area KM 287A (Pemalang): solar penuh, tidur, Subuh. Berangkat lagi paling cepat 04.30, walaupun tiba lebih cepat. Ganti ke Sopir B, obat anti mabuk anak"],
+      ["05:25", "Keluar GT Batang (titik keputusan)"],
+      ["06:05", "SPBU Subah / Limpung: solar penuh, toilet terakhir"],
+      ["06:55", "Naik Bawang – Deles – Krakalan"],
+      ["08:10", "Tiba di Dieng Kulon (rentang wajar 07.45–09.30), program Hari 1 dimulai"],
       ["14:00", "Check-in Omah Danau, tidur siang"],
       ["18:30", "Makan malam, mandi bergiliran, tidur 20.00. Alarm 03.30"]
     ]},
@@ -140,8 +136,8 @@ window.TRIP = {
       ["09:15", "Wonosobo: oleh-oleh, makan siang lebih awal, solar penuh"],
       ["10:30", "Berangkat pulang"],
       ["12:30", "Masuk tol GT Bawen"],
-      ["13:45", "Rest Area KM 379B Batang: toilet, ganti sopir"],
-      ["16:00", "Rest Area KM 260B Banjaratma: makan, tambah solar"],
+      ["13:50", "Rest Area KM 389B Batang: toilet, ganti sopir, SPBU"],
+      ["15:55", "Rest Area KM 260B Banjaratma: makan, tambah solar"],
       ["18:40", "Rest area di Cipali: ganti sopir"],
       ["21:10", "Tiba di Karawaci (rentang wajar 21.00–23.30)"]
     ]}
@@ -233,11 +229,11 @@ window.TRIP = {
   /* Koordinat perkiraan untuk peta skematis (bukan untuk navigasi; navigasi tetap pakai Google Maps). */
   peta: {
     titik: {
-      p0: [-6.2006, 106.6096], p1: [-6.5600, 107.9600], p2: [-6.8925, 108.9447], p3: [-6.9400, 109.6600],
+      p0: [-6.2006, 106.6096], p1: [-6.5600, 107.9600], p2: [-6.9250, 109.2200],
       p4: [-6.9350, 109.7250], p5: [-6.9980, 109.9170], p6: [-7.1600, 109.8600], p7: [-7.2050, 109.9065],
       p8: [-7.2349887, 109.920261],
       b1: [-7.2390, 110.4380], b2: [-7.3608, 109.9020], b3: [-7.2349887, 109.920261],
-      q0: [-7.2349887, 109.920261], q1: [-7.3608, 109.9020], q3: [-7.2390, 110.4380], q4: [-6.9500, 110.0300],
+      q0: [-7.2349887, 109.920261], q1: [-7.3608, 109.9020], q3: [-7.2390, 110.4380], q4: [-6.9400, 109.9300],
       q5: [-6.8925, 108.9447], q6: [-6.4800, 107.7300], q7: [-6.2006, 106.6096]
     },
     wisata: {
@@ -248,7 +244,7 @@ window.TRIP = {
     kota: [["Jakarta", -6.20, 106.85], ["Cirebon", -6.73, 108.55], ["Tegal", -6.87, 109.14], ["Pekalongan", -6.89, 109.67],
       ["Batang", -6.91, 109.73], ["Semarang", -6.99, 110.42], ["Wonosobo", -7.36, 109.90], ["Bawang", -7.10, 109.90], ["Dieng", -7.21, 109.91]],
     ruteGoogle: {
-      pergi: { asal: "Nambo Jaya Karawaci Tangerang", tujuan: "-7.2349887,109.920261", lewat: ["Rest Area KM 260B Banjaratma Brebes", "Limpung Batang", "Bawang Batang", "Dieng Kulon Batur Banjarnegara"] },
+      pergi: { asal: "Nambo Jaya Karawaci Tangerang", tujuan: "-7.2349887,109.920261", lewat: ["Rest Area KM 287A Tol Pejagan Pemalang", "Limpung Batang", "Bawang Batang", "Dieng Kulon Batur Banjarnegara"] },
       rencanaB: { asal: "Gerbang Tol Batang", tujuan: "-7.2349887,109.920261", lewat: ["Gerbang Tol Bawen", "Temanggung", "Alun-alun Wonosobo", "Kejajar Wonosobo"] },
       pulang: { asal: "-7.2349887,109.920261", tujuan: "Nambo Jaya Karawaci Tangerang", lewat: ["Kejajar Wonosobo", "Alun-alun Wonosobo", "Gerbang Tol Bawen"] }
     }
