@@ -111,8 +111,36 @@ textarea{min-height:120px;font-size:.85rem}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:20}
 /* Navigasi bawah */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav.bottom .wrap{display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+nav.bottom .wrap{padding:0 4px;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
 nav.bottom a{display:grid;place-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600}
 nav.bottom a svg{width:24px;height:24px}
 nav.bottom a[aria-current="page"]{color:var(--accent)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* Peta */
+.peta-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+svg.peta{display:block;width:100%;height:auto;font-family:var(--font-body)}
+svg.peta .laut{fill:var(--bg)}
+svg.peta .kota{font-size:10px;fill:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+svg.peta polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+svg.peta .r-pergi{stroke:var(--accent);stroke-width:4}
+svg.peta .r-b{stroke:var(--danger);stroke-width:2.5;stroke-dasharray:6 5}
+svg.peta .r-pulang{stroke:var(--sulfur);stroke-width:2.5;stroke-dasharray:2 5}
+svg.peta .pt{cursor:pointer;outline:none}
+svg.peta .pt circle{fill:var(--surface);stroke:var(--accent);stroke-width:3}
+svg.peta .pt text{font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+svg.peta .pt.tb circle{stroke:var(--danger)} svg.peta .pt.tq circle{stroke:var(--sulfur)}
+svg.peta .pt.penting circle{fill:var(--sulfur);stroke:var(--ink)}
+svg.peta .pt.dicatat circle{fill:var(--accent)}
+svg.peta .pt.villa circle{fill:var(--accent);stroke:var(--ink)}
+svg.peta .pt.villa text{font-weight:800}
+svg.peta .pt.wis.sudah circle{fill:var(--ok);stroke:var(--ok)}
+svg.peta .pt.wis.lewat circle{stroke:var(--muted);stroke-dasharray:2 2} svg.peta .pt.wis.lewat text{fill:var(--muted);text-decoration:line-through}
+svg.peta .pt:focus-visible circle{stroke:var(--sulfur);stroke-width:5}
+svg.peta .gps{fill:#1a73e8;stroke:#fff;stroke-width:2.5}
+svg.peta .gps-ring{fill:#1a73e8;opacity:.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--accent);display:inline-block}
+.lg.villa{background:var(--accent)} .lg.sudah{background:var(--ok);border-color:var(--ok)} .lg.lewat{border-color:var(--muted);border-style:dashed} .lg.penting{background:var(--sulfur);border-color:var(--ink)}
+.ln{width:22px;height:0;border-top:4px solid var(--accent);display:inline-block}
+.ln.b{border-top:3px dashed var(--danger)} .ln.pulang{border-top:3px dotted var(--sulfur)}

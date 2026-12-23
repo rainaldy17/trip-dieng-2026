@@ -3,7 +3,7 @@
   "use strict";
   var T = window.TRIP, E = window.ENGINE;
   var KEY = "dieng26-v1";
-  var VIEWS = ["beranda", "jalan", "jadwal", "rute", "wisata", "villa", "uang", "cek", "tim", "darurat", "menu", "data"];
+  var VIEWS = ["beranda", "jalan", "jadwal", "peta", "rute", "wisata", "villa", "uang", "cek", "tim", "darurat", "menu", "data"];
   var KATEGORI = ["Tol", "Solar", "Makan", "Penginapan", "Tiket", "Parkir", "Oleh-oleh", "Lainnya"];
   var app = document.getElementById("app");
 
@@ -144,7 +144,7 @@
       html += '<section class="card"><div class="row between"><h2>Kas rombongan</h2><a href="#uang" class="small">Buka</a></div><div class="row"><div class="progress"><i style="width:' + Math.min(100, k.totalSetor / target * 100) + '%"></i></div><span class="small">' + rp(k.totalSetor) + " / " + rp(target) + "</span></div></section>";
       html += ringkasCepat();
     } else if (f === "pergi") {
-      html += kartuSaran("pergi") + '<section class="card"><p class="small">Semua titik dan aturan Krakalan ada di tab <a href="#jalan">Jalan</a>.</p></section>';
+      html += kartuSaran("pergi") + '<section class="card"><p class="small">Semua titik dan aturan Krakalan ada di tab <a href="#jalan">Jalan</a>. Posisi rombongan di <a href="#peta">Peta</a>.</p></section>';
     } else if (f === "dieng") {
       html += kartuSekarang() + ringkasCepat();
     } else if (f === "pulang") {
@@ -167,6 +167,7 @@
   function ringkasCepat() {
     return '<section class="card"><h2>Akses cepat</h2><div class="grid2">' +
       '<a class="btn ghost block" href="' + arah(T.villa.lat + "," + T.villa.lng) + '" target="_blank" rel="noopener">Arah ke villa</a>' +
+      '<a class="btn ghost block" href="#peta">Peta</a>' +
       '<a class="btn ghost block" href="#darurat">Darurat</a>' +
       '<a class="btn ghost block" href="#uang">Catat pengeluaran</a>' +
       '<a class="btn ghost block" href="#wisata">Wisata</a></div></section>';
@@ -335,10 +336,141 @@
   };
 
   V.menu = function () {
-    var m = [["jalan", "Asisten jalan", "Tunggu atau lanjut di tiap titik"], ["jadwal", "Jadwal", "4 hari, menyesuaikan jam tiba"], ["rute", "Rute & peta", "Pergi, Rencana B, pulang"], ["villa", "Villa", "Omah Danau, kontak, pesan"], ["wisata", "Wisata", "Jarak, jam buka, anak"], ["uang", "Kas", "Catat, setoran, penyelesaian"], ["cek", "Checklist", "Persiapan & bawaan"], ["tim", "Tim", "Anggota, sopir, mobil"], ["darurat", "Darurat", "Nomor, faskes, kesehatan"], ["data", "Data & bagikan", "Pindah data antar HP"]];
+    var m = [["peta", "Peta", "Rute, posisi saya, wisata"], ["jalan", "Asisten jalan", "Tunggu atau lanjut di tiap titik"], ["jadwal", "Jadwal", "4 hari, menyesuaikan jam tiba"], ["rute", "Rute & peta", "Pergi, Rencana B, pulang"], ["villa", "Villa", "Omah Danau, kontak, pesan"], ["wisata", "Wisata", "Jarak, jam buka, anak"], ["uang", "Kas", "Catat, setoran, penyelesaian"], ["cek", "Checklist", "Persiapan & bawaan"], ["tim", "Tim", "Anggota, sopir, mobil"], ["darurat", "Darurat", "Nomor, faskes, kesehatan"], ["data", "Data & bagikan", "Pindah data antar HP"]];
     return '<section class="card"><div class="menu-grid">' + m.map(function (x) { return '<a href="#' + x[0] + '"><b>' + x[1] + "</b><span>" + x[2] + "</span></a>"; }).join("") + "</div></section>" +
       '<section class="card"><h2>Tautan</h2><ul class="plain">' + T.tautan.map(function (t) { return '<li><a href="' + t[1] + '" target="_blank" rel="noopener">' + esc(t[0]) + "</a></li>"; }).join("") + '</ul><p class="small muted">Versi ' + esc(T.versi) + ".</p></section>";
   };
+
+  /* ---------- Peta skematis (SVG, jalan tanpa internet) ---------- */
+  var gps = null, gpsPantau = null, gpsPesan = "";
+  function jarakKm(a, b) {
+    var R = 6371, r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function ruteGoogle(k) {
+    var r = T.peta.ruteGoogle[k];
+    return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + encodeURIComponent(r.asal) + "&destination=" + encodeURIComponent(r.tujuan) + "&waypoints=" + encodeURIComponent(r.lewat.join("|"));
+  }
+  var SISI = { arjuna: "kanan", dpt: "kanan", kailasa: "kiri", bima: "kiri", sikidang: "kanan", warna: "kanan", sikunir: "kanan", prau: "kanan", curug: "kiri" };
+  var LEVEL = {
+    semua: { nama: "Seluruh rute", fokus: ["p0", "p1", "p2", "p3", "p4", "p8", "b1", "q4"], kota: ["Jakarta", "Semarang"], minH: 190 },
+    naik: { nama: "Naik ke Dieng", fokus: ["p3", "p4", "p5", "p6", "p7", "p8", "b2"], kota: ["Pekalongan", "Bawang"] },
+    dieng: { nama: "Sekitar villa", fokus: ["p8"], wisata: true }
+  };
+  function svgPeta(level) {
+    var P = T.peta, L = LEVEL[level], W = 360, pad = 26;
+    var titikFokus = L.fokus.map(function (id) { return P.titik[id]; });
+    if (L.wisata) Object.keys(P.wisata).forEach(function (k) { if (k !== "tambi") titikFokus.push(P.wisata[k]); });
+    var lat = titikFokus.map(function (x) { return x[0]; }), lng = titikFokus.map(function (x) { return x[1]; });
+    var n = Math.max.apply(0, lat), s = Math.min.apply(0, lat), w = Math.min.apply(0, lng), e = Math.max.apply(0, lng);
+    var kos = Math.cos((n + s) / 2 * Math.PI / 180);
+    var lebar = (e - w) * kos, tinggi = n - s;
+    var dalam = W - 2 * pad, skala = dalam / lebar, H = tinggi * skala + 2 * pad;
+    var minH = L.minH || 240;
+    if (H < minH) { var tambah = (minH - H) / skala / 2; n += tambah; s -= tambah; H = minH; }
+    if (H > 540) { skala = (540 - 2 * pad) / tinggi; var tambahLng = (dalam / skala / kos - (e - w)) / 2; w -= tambahLng; e += tambahLng; H = 540; }
+    function xy(ll) { return [pad + (ll[1] - w) * kos * skala, pad + (n - ll[0]) * skala]; }
+    function dalamPeta(p) { return p[0] > -40 && p[0] < W + 40 && p[1] > -40 && p[1] < H + 40; }
+    function garis(ids, kelas) { return '<polyline class="' + kelas + '" points="' + ids.map(function (id) { return xy(P.titik[id]).map(function (v) { return v.toFixed(1); }).join(","); }).join(" ") + '"/>'; }
+    var hp = hitungPergi(), hq = hitungPulang(), dicatat = {};
+    hp.concat(hq).forEach(function (h) { if (h.dicatat) dicatat[h.titik.id] = true; });
+    var svg = '<svg class="peta" viewBox="0 0 ' + W + " " + H.toFixed(0) + '" role="img" aria-label="Peta ' + L.nama + '">';
+    svg += '<rect width="' + W + '" height="' + H.toFixed(0) + '" class="laut"/>';
+    if (L.kota) P.kota.filter(function (k) { return L.kota === true || L.kota.indexOf(k[0]) > -1; }).forEach(function (k) { var p = xy([k[1], k[2]]); if (p[0] > 0 && p[0] < W && p[1] > 0 && p[1] < H) svg += '<text class="kota" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 6).toFixed(1) + '" text-anchor="middle">' + esc(k[0]) + "</text>"; });
+    if (level !== "dieng") {
+      svg += garis(["q0", "q1", "q3", "q4", "q5", "q6", "q7"], "r-pulang");
+      svg += garis(["p4", "b1", "b2", "b3"], "r-b");
+      svg += garis(T.pergi.map(function (t) { return t.id; }), "r-pergi");
+    }
+    var label = [];
+    if (L.wisata) {
+      Object.keys(P.wisata).forEach(function (k) {
+        var w0 = T.wisata.find(function (x) { return x.id === k; }); if (!w0) return;
+        var p = xy(P.wisata[k]); if (!dalamPeta(p) || k === "cebong") return;
+        label.push({ p: p, teks: w0.nama.split(/ [&+(]/)[0], kelas: w0.lewati ? "wis lewat" : (S.wisataSudah[k] ? "wis sudah" : "wis"), info: "w:" + k, sisi: SISI[k] });
+      });
+      label.push({ p: xy(P.titik.p8), teks: "Villa + Telaga Cebong", kelas: "villa", info: "t:p8", sisi: "kiri" });
+    } else {
+      var semua = T.pergi.concat(T.rencanaBTitik.slice(0, 2), T.pulang.filter(function (t) { return ["q4", "q6"].indexOf(t.id) > -1; }));
+      semua.forEach(function (t) {
+        var p = xy(P.titik[t.id]); if (!dalamPeta(p)) return;
+        var kls = (t.id[0] === "b" ? "tb" : t.id[0] === "q" ? "tq" : "tp") + (t.jenis === "hold" || t.jenis === "decision" || t.jenis === "climb" ? " penting" : "") + (dicatat[t.id] ? " dicatat" : "");
+        var namaPendek = { p0: "Nambo Jaya", p1: "Cipali", p2: "Banjaratma (tahan)", p4: "GT Batang", p8: "Villa", b1: "GT Bawen", q4: "KM 379B" };
+        var teks = level === "semua" ? (["p0", "p1", "p2"].indexOf(t.id) > -1 ? namaPendek[t.id] : "") : pendek(t.nama).replace(/^Rest Area /i, "").replace(/^Keluar /, "");
+        if (level === "semua" && t.id === "p8") teks = "Dieng";
+        var atur = level === "semua" ? { p2: ["kiri", 18], p8: ["kanan", 20] }[t.id] : null;
+        label.push({ p: p, teks: teks, kelas: kls, info: "t:" + t.id, sisi: atur && atur[0], dy: atur && atur[1] });
+      });
+    }
+    label.forEach(function (l) {
+      if (!l.teks && l.kelas.indexOf("penting") === -1 && level === "semua") { svg += '<g class="pt kecil ' + l.kelas + '" data-act="peta-info" data-info="' + l.info + '"><circle cx="' + l.p[0].toFixed(1) + '" cy="' + l.p[1].toFixed(1) + '" r="4"/></g>'; return; }
+      var kanan = l.sisi ? l.sisi === "kanan" : l.p[0] < W * 0.62, dy = l.dy || 4;
+      svg += '<g class="pt ' + l.kelas + '" data-act="peta-info" data-info="' + l.info + '" tabindex="0" role="button" aria-label="' + esc(l.teks) + '">' +
+        '<circle cx="' + l.p[0].toFixed(1) + '" cy="' + l.p[1].toFixed(1) + '" r="' + (l.kelas.indexOf("villa") > -1 ? 8 : 6) + '"/>' +
+        '<text x="' + (l.p[0] + (kanan ? 10 : -10)).toFixed(1) + '" y="' + (l.p[1] + dy).toFixed(1) + '" text-anchor="' + (kanan ? "start" : "end") + '">' + esc(l.teks) + "</text></g>";
+    });
+    if (gps) {
+      var g = xy([gps.lat, gps.lng]);
+      if (g[0] >= 0 && g[0] <= W && g[1] >= 0 && g[1] <= H) svg += '<circle class="gps-ring" cx="' + g[0].toFixed(1) + '" cy="' + g[1].toFixed(1) + '" r="14"/><circle class="gps" cx="' + g[0].toFixed(1) + '" cy="' + g[1].toFixed(1) + '" r="6"/>';
+    }
+    return svg + "</svg>";
+  }
+  function infoGps() {
+    if (!gps) return gpsPesan ? '<p class="small muted">' + esc(gpsPesan) + "</p>" : "";
+    var posisi = [gps.lat, gps.lng], terdekat = null;
+    T.pergi.concat(T.rencanaBTitik, T.pulang).forEach(function (t) {
+      var d = jarakKm(posisi, T.peta.titik[t.id]);
+      if (!terdekat || d < terdekat.d) terdekat = { t: t, d: d };
+    });
+    var keVilla = jarakKm(posisi, T.peta.titik.p8);
+    return '<div class="grid2"><div class="stat"><span>Titik terdekat</span><b>' + esc(pendek(terdekat.t.nama)) + "</b><span>± " + terdekat.d.toFixed(terdekat.d < 10 ? 1 : 0) + ' km garis lurus</span></div><div class="stat"><span>Ke villa</span><b>± ' + keVilla.toFixed(keVilla < 10 ? 1 : 0) + ' km</b><span>garis lurus, jalan sebenarnya lebih jauh</span></div></div><p class="small muted">Lokasi diperbarui ' + jam(new Date(gps.t)) + " · akurasi ± " + Math.round(gps.akurasi) + " m</p>";
+  }
+  V.peta = function () {
+    var level = S._levelPeta || (fase() === "dieng" ? "dieng" : "semua");
+    var html = '<div class="tabs-inline" role="group" aria-label="Skala peta">' + Object.keys(LEVEL).map(function (k) { return '<button data-act="levelpeta" data-v="' + k + '" aria-pressed="' + (k === level) + '">' + LEVEL[k].nama + "</button>"; }).join("") + "</div>";
+    html += '<section class="card"><div class="peta-wrap">' + svgPeta(level) + '</div><div id="peta-info"></div>';
+    html += level === "dieng"
+      ? '<div class="legend small"><span><i class="lg villa"></i>Villa</span><span><i class="lg wis"></i>Wisata</span><span><i class="lg sudah"></i>Sudah</span><span><i class="lg lewat"></i>Dilewati</span></div>'
+      : '<div class="legend small"><span><i class="ln pergi"></i>Pergi (Krakalan)</span><span><i class="ln b"></i>Rencana B</span><span><i class="ln pulang"></i>Pulang (Wonosobo)</span><span><i class="lg penting"></i>Titik tahan / batas</span></div>';
+    html += '<div class="row"><button class="btn ' + (gpsPantau !== null ? "ghost" : "") + '" data-act="gps">' + (gpsPantau !== null ? "Matikan posisi saya" : "Tunjukkan posisi saya") + "</button></div>" + infoGps();
+    html += '<p class="small muted">Peta ini skematis: garis lurus antartitik, bisa dibuka tanpa sinyal. GPS juga jalan tanpa sinyal. Untuk belok-belok jalan, pakai Google Maps di bawah. Ketuk titik untuk detail.</p></section>';
+    html += '<section class="card"><h2>Buka rute lengkap di Google Maps</h2><p class="small">Rute sudah diberi titik lewat supaya Google Maps tidak memilih jalan lain.</p><div class="grid2">' +
+      '<a class="btn block" href="' + ruteGoogle("pergi") + '" target="_blank" rel="noopener">Pergi lewat Krakalan</a>' +
+      '<a class="btn bad block" href="' + ruteGoogle("rencanaB") + '" target="_blank" rel="noopener">Rencana B lewat Wonosobo</a>' +
+      '<a class="btn ghost block" href="' + ruteGoogle("pulang") + '" target="_blank" rel="noopener">Pulang lewat Wonosobo</a>' +
+      '<a class="btn ghost block" href="' + arah(T.villa.lat + "," + T.villa.lng) + '" target="_blank" rel="noopener">Dari sini ke villa</a></div>' +
+      '<p class="note small">Mendekati Dieng, kalau Google Maps menyarankan lewat Sikarim saat pulang, abaikan. Tetap lewat Kejajar – Wonosobo.</p></section>';
+    html += '<section class="card"><h2>Unduh peta offline (sekali saja, di rumah)</h2><ol class="small" style="margin:0;padding-left:1.2em;display:grid;gap:4px"><li>Buka Google Maps, ketik <b>Dieng</b>.</li><li>Ketuk foto profil → <b>Peta offline</b> → <b>Pilih peta Anda sendiri</b>.</li><li>Geser kotak sampai mencakup Batang, Bawang, Dieng, dan Wonosobo, lalu <b>Download</b>.</li></ol><p class="small muted">Dengan ini navigasi belok-belok tetap jalan saat sinyal hilang di tanjakan.</p></section>';
+    return html;
+  };
+  function tampilInfoPeta(info) {
+    var box = document.getElementById("peta-info"); if (!box) return;
+    var jenis = info[0], id = info.slice(2), html;
+    if (jenis === "w") {
+      var w0 = T.wisata.find(function (x) { return x.id === id; });
+      html = '<div class="stat"><span>Wisata · ' + esc(w0.jarak) + "</span><b>" + esc(w0.nama) + "</b><span>" + esc(w0.waktu) + " · " + esc(w0.anak) + '</span></div><div class="row"><a class="btn sm" href="' + arah(w0.maps) + '" target="_blank" rel="noopener">Arah</a><a class="btn sm ghost" href="#wisata">Detail wisata</a></div>';
+    } else {
+      var t = T.pergi.concat(T.rencanaBTitik, T.pulang).find(function (x) { return x.id === id; });
+      html = '<div class="stat"><span>' + (id[0] === "q" ? "Pulang" : id[0] === "b" ? "Rencana B" : "Pergi") + (t.rencana ? " · rencana " + t.rencana.replace(":", ".") : "") + (t.tungguSampai ? " · tahan sampai " + t.tungguSampai.replace(":", ".") : "") + "</span><b>" + esc(t.nama) + "</b>" +
+        (t.lakukan ? '<span>' + esc(t.lakukan[0]) + "</span>" : "") + '</div><div class="row"><a class="btn sm" href="' + arah(t.maps) + '" target="_blank" rel="noopener">Arah</a><a class="btn sm ghost" href="#jalan">Buka di Jalan</a></div>';
+    }
+    box.innerHTML = html;
+  }
+  function gpsToggle() {
+    if (gpsPantau !== null) { navigator.geolocation.clearWatch(gpsPantau); gpsPantau = null; gps = null; gpsPesan = ""; render(); return; }
+    if (!navigator.geolocation) { gpsPesan = "HP ini tidak mendukung lokasi."; render(); return; }
+    gpsPesan = "Mencari lokasi…";
+    gpsPantau = navigator.geolocation.watchPosition(function (p) {
+      gps = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: p.coords.accuracy, t: Date.now() };
+      if ((location.hash || "").slice(1) === "peta") render();
+    }, function (err) {
+      gpsPesan = err.code === 1 ? "Izin lokasi ditolak. Izinkan lokasi untuk situs ini di pengaturan browser." : "Lokasi belum didapat. Coba di tempat terbuka.";
+      if (gpsPantau !== null) navigator.geolocation.clearWatch(gpsPantau);
+      gpsPantau = null; gps = null; render();
+    }, { enableHighAccuracy: true, maximumAge: 30000, timeout: 30000 });
+    render();
+  }
 
   V.data = function () {
     return '<section class="card"><h2>Pindahkan data ke HP lain</h2><p class="small">Data (catatan jam, kas, checklist, nama tim) tersimpan di HP masing-masing. Supaya kas tidak dobel, <b>yang mencatat pengeluaran cukup bendahara</b>. Untuk menyalin semua data ke HP lain: salin kode di bawah, kirim lewat WA, lalu tempel di HP tujuan.</p>' +
@@ -353,7 +485,7 @@
   function render() {
     var v = (location.hash || "#beranda").slice(1);
     if (VIEWS.indexOf(v) === -1) v = "beranda";
-    var judul = { beranda: "Trip Keluarga ke Dieng", jalan: "Asisten jalan", jadwal: "Jadwal", rute: "Rute & peta", wisata: "Wisata", villa: "Villa Omah Danau", uang: "Kas rombongan", cek: "Checklist", tim: "Tim", darurat: "Darurat", menu: "Menu", data: "Data & bagikan" }[v];
+    var judul = { beranda: "Trip Keluarga ke Dieng", jalan: "Asisten jalan", jadwal: "Jadwal", peta: "Peta", rute: "Rute & peta", wisata: "Wisata", villa: "Villa Omah Danau", uang: "Kas rombongan", cek: "Checklist", tim: "Tim", darurat: "Darurat", menu: "Menu", data: "Data & bagikan" }[v];
     document.getElementById("judul").textContent = judul;
     app.innerHTML = V[v]();
     document.querySelectorAll("nav.bottom a").forEach(function (a) {
@@ -374,6 +506,9 @@
     else if (act === "planb-toggle") { S.rencanaB = !S.rencanaB; simpan(); render(); }
     else if (act === "tabjalan") { S._tabJalan = d.v; render(); }
     else if (act === "tabuang") { S._tabUang = d.v; render(); }
+    else if (act === "levelpeta") { S._levelPeta = d.v; render(); }
+    else if (act === "peta-info") tampilInfoPeta(d.info);
+    else if (act === "gps") gpsToggle();
     else if (act === "tabcek") { S._tabCek = d.v; render(); }
     else if (act === "wisata") { S.wisataSudah[d.id] = !S.wisataSudah[d.id]; simpan(); render(); }
     else if (act === "salin") salin(document.getElementById(d.src).value || document.getElementById(d.src).textContent);
@@ -389,6 +524,10 @@
       if (!konfirmasiReset) { konfirmasiReset = true; b.textContent = "Tekan sekali lagi untuk menghapus"; return; }
       S = awal(); simpan(); konfirmasiReset = false; render(); toast("Data dihapus");
     }
+  });
+  app.addEventListener("keydown", function (e) {
+    var g = e.target.closest && e.target.closest('[data-act="peta-info"]');
+    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tampilInfoPeta(g.dataset.info); }
   });
   app.addEventListener("change", function (e) {
     var el = e.target, d = el.dataset;

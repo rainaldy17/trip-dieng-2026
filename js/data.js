@@ -1,7 +1,7 @@
 /* Semua isi rencana perjalanan ada di sini. Ubah file ini untuk mengubah isi aplikasi;
    logika tampilan ada di app.js dan tidak perlu disentuh untuk perubahan isi. */
 window.TRIP = {
-  versi: "1.0 · 8 Desember 2026",
+  versi: "1.1 · 23 Desember 2026",
   judul: "Trip Keluarga ke Dieng",
   peserta: { dewasa: 8, anak: 2, catatanAnak: "2 anak di bawah 6 tahun, tidak dihitung biaya" },
   berangkat: "2026-12-23T22:00:00+07:00",
@@ -228,5 +228,29 @@ window.TRIP = {
     ["Cuaca BMKG", "https://www.bmkg.go.id/"],
     ["Info tol Jasa Marga", "https://www.jasamarga.com/"],
     ["Listing villa", "https://diengcool.com/p/villa-dekat-telaga-cebong-dan-sikunir-omah-danau/"]
-  ]
+  ],
+
+  /* Koordinat perkiraan untuk peta skematis (bukan untuk navigasi; navigasi tetap pakai Google Maps). */
+  peta: {
+    titik: {
+      p0: [-6.2006, 106.6096], p1: [-6.5600, 107.9600], p2: [-6.8925, 108.9447], p3: [-6.9400, 109.6600],
+      p4: [-6.9350, 109.7250], p5: [-6.9980, 109.9170], p6: [-7.1600, 109.8600], p7: [-7.2050, 109.9065],
+      p8: [-7.2349887, 109.920261],
+      b1: [-7.2390, 110.4380], b2: [-7.3608, 109.9020], b3: [-7.2349887, 109.920261],
+      q0: [-7.2349887, 109.920261], q1: [-7.3608, 109.9020], q3: [-7.2390, 110.4380], q4: [-6.9500, 110.0300],
+      q5: [-6.8925, 108.9447], q6: [-6.4800, 107.7300], q7: [-6.2006, 106.6096]
+    },
+    wisata: {
+      cebong: [-7.2343, 109.9215], sikunir: [-7.2377, 109.9277], arjuna: [-7.2050, 109.9065], sikidang: [-7.2176, 109.9040],
+      bima: [-7.2133, 109.9037], warna: [-7.2146, 109.9154], dpt: [-7.2096, 109.9120], kailasa: [-7.2083, 109.9093],
+      tambi: [-7.3036, 109.9480], curug: [-7.2510, 109.9300], prau: [-7.1870, 109.9220]
+    },
+    kota: [["Jakarta", -6.20, 106.85], ["Cirebon", -6.73, 108.55], ["Tegal", -6.87, 109.14], ["Pekalongan", -6.89, 109.67],
+      ["Batang", -6.91, 109.73], ["Semarang", -6.99, 110.42], ["Wonosobo", -7.36, 109.90], ["Bawang", -7.10, 109.90], ["Dieng", -7.21, 109.91]],
+    ruteGoogle: {
+      pergi: { asal: "Nambo Jaya Karawaci Tangerang", tujuan: "-7.2349887,109.920261", lewat: ["Rest Area KM 260B Banjaratma Brebes", "Limpung Batang", "Bawang Batang", "Dieng Kulon Batur Banjarnegara"] },
+      rencanaB: { asal: "Gerbang Tol Batang", tujuan: "-7.2349887,109.920261", lewat: ["Gerbang Tol Bawen", "Temanggung", "Alun-alun Wonosobo", "Kejajar Wonosobo"] },
+      pulang: { asal: "-7.2349887,109.920261", tujuan: "Nambo Jaya Karawaci Tangerang", lewat: ["Kejajar Wonosobo", "Alun-alun Wonosobo", "Gerbang Tol Bawen"] }
+    }
+  }
 };
