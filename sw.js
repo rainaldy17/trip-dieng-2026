@@ -1,6 +1,6 @@
 /* Simpan semua file aplikasi supaya tetap bisa dibuka tanpa sinyal di Dieng.
    Naikkan VERSI setiap kali isi aplikasi diubah. */
-var VERSI = "dieng26-1.2";
+var VERSI = "dieng26-1.3";
 var FILE = ["./", "index.html", "css/app.css", "js/data.js", "js/engine.js", "js/app.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(FILE); }).then(function () { return self.skipWaiting(); }));

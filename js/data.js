@@ -62,7 +62,7 @@ window.TRIP = {
     { id: "q1", nama: "Kota Wonosobo", jenis: "stop", menit: 75, rentang: [60, 105], singgah: 75, rencana: "09:15", maps: "Alun-alun Wonosobo",
       lakukan: ["Oleh-oleh: carica, keripik kentang", "Makan siang lebih awal (mie ongklok)", "Isi solar penuh kedua mobil", "Berangkat lagi sekitar 10.30, arah Temanggung – Secang – Ambarawa"] },
     { id: "q3", nama: "Masuk tol GT Bawen", jenis: "stop", menit: 120, rentang: [100, 170], singgah: 0, rencana: "12:30", maps: "Gerbang Tol Bawen",
-      lakukan: ["Arah Semarang lalu Jakarta", "Rest Area KM 456 tidak dilewati (ada di arah Solo)"] },
+      lakukan: ["Tol Bawen – Ungaran – Semarang, lalu di Simpang Susun Kalikangkung ambil arah Batang / Jakarta", "Rest Area KM 456 tidak dilewati (ada di arah Solo)"] },
     { id: "q4", nama: "Rest Area KM 389B (Semarang–Batang)", jenis: "stop", menit: 80, rentang: [65, 115], singgah: 20, rencana: "13:50", maps: "Rest Area KM 389B Tol Semarang Batang",
       lakukan: ["Toilet, ganti sopir, ada SPBU", "Kalau penuh: KM 360B Gondang (lebih besar, ± 25 menit lagi)"] },
     { id: "q5", nama: "Rest Area KM 260B Banjaratma", jenis: "stop", menit: 105, rentang: [90, 160], singgah: 45, rencana: "15:55", maps: "Rest Area KM 260B Banjaratma Brebes",
@@ -245,8 +245,8 @@ window.TRIP = {
       ["Batang", -6.91, 109.73], ["Semarang", -6.99, 110.42], ["Wonosobo", -7.36, 109.90], ["Bawang", -7.10, 109.90], ["Dieng", -7.21, 109.91]],
     ruteGoogle: {
       pergi: { asal: "Nambo Jaya Karawaci Tangerang", tujuan: "-7.2349887,109.920261", lewat: ["Rest Area KM 287A Tol Pejagan Pemalang", "Limpung Batang", "Bawang Batang", "Dieng Kulon Batur Banjarnegara"] },
-      rencanaB: { asal: "Gerbang Tol Batang", tujuan: "-7.2349887,109.920261", lewat: ["Gerbang Tol Bawen", "Temanggung", "Alun-alun Wonosobo", "Kejajar Wonosobo"] },
-      pulang: { asal: "-7.2349887,109.920261", tujuan: "Nambo Jaya Karawaci Tangerang", lewat: ["Kejajar Wonosobo", "Alun-alun Wonosobo", "Gerbang Tol Bawen"] }
+      rencanaB: { asal: "Gerbang Tol Batang", tujuan: "-7.2349887,109.920261", lewat: ["Simpang Susun Kalikangkung Semarang", "Gerbang Tol Bawen", "Temanggung", "Alun-alun Wonosobo", "Kejajar Wonosobo"] },
+      pulang: { asal: "-7.2349887,109.920261", tujuan: "Nambo Jaya Karawaci Tangerang", lewat: ["Kejajar Wonosobo", "Alun-alun Wonosobo", "Gerbang Tol Bawen", "Simpang Susun Kalikangkung Semarang"] }
     }
   }
 };
